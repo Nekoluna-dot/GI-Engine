@@ -1,7 +1,6 @@
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UI;
-using System.Collections.Generic;
 
 public class ToggleBulkStylerWindow : EditorWindow
 {
@@ -14,6 +13,8 @@ public class ToggleBulkStylerWindow : EditorWindow
     Color disabled = new(0.784f, 0.784f, 0.784f, 0.5f);
 
     bool applyBackgroundMaterial = false;
+    bool applyNavigationNone = false;
+    float fadeDuration = 0.1f;
     Material backgroundMaterial;
 
     [MenuItem("Tools/Toggle Bulk Styler")]
@@ -34,6 +35,8 @@ public class ToggleBulkStylerWindow : EditorWindow
         pressed = EditorGUILayout.ColorField("Pressed", pressed);
         selected = EditorGUILayout.ColorField("Selected", selected);
         disabled = EditorGUILayout.ColorField("Disabled", disabled);
+        fadeDuration = EditorGUILayout.Slider("Fade Duration", fadeDuration, 0f, 1f);
+        applyNavigationNone = EditorGUILayout.Toggle("Disable Navigation", applyNavigationNone);
 
         applyBackgroundMaterial = EditorGUILayout.Toggle("Apply Background Material", applyBackgroundMaterial);
         using (new EditorGUI.DisabledScope(!applyBackgroundMaterial))
@@ -64,7 +67,13 @@ public class ToggleBulkStylerWindow : EditorWindow
             cb.pressedColor = pressed;
             cb.selectedColor = selected;
             cb.disabledColor = disabled;
+            cb.fadeDuration = fadeDuration;
             t.colors = cb;
+
+            if (applyNavigationNone)
+            {
+                t.navigation = new Navigation { mode = Navigation.Mode.None };
+            }
             EditorUtility.SetDirty(t);
 
             if (applyBackgroundMaterial && backgroundMaterial != null)

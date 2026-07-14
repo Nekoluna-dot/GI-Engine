@@ -21,10 +21,10 @@ namespace MateEngine.EditorKit
                 EditorPrefs.SetBool(PrefKey_OnOffBools, true);
         }
 
-        [MenuItem("MateEngine/On-Off Buttons für Bools/Enable")]
+        [MenuItem("MateEngine/On-Off Buttons for Bools/Enable")]
         static void EnableOnOff() => UseOnOffButtonsForBools = true;
 
-        [MenuItem("MateEngine/On-Off Buttons für Bools/Disable")]
+        [MenuItem("MateEngine/On-Off Buttons for Bools/Disable")]
         static void DisableOnOff() => UseOnOffButtonsForBools = false;
 
         public static bool OnOffButton(Rect rect, bool value)
@@ -132,8 +132,6 @@ namespace MateEngine.EditorKit
             string l3, Action f3,
             RowConfig cfg)
         {
-            float h = EditorGUIUtility.currentViewWidth - 48f;
-
             EditorGUILayout.BeginHorizontal();
             GUILayout.Label(topLabel, GUILayout.Width(Mathf.Clamp(EditorGUIUtility.currentViewWidth * 0.18f, 60f, 160f)));
             topField?.Invoke();
